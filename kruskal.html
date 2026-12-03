@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Алгоритм Краскала</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <strong>Математика · Теория графов</strong>
+        <nav id="menu">
+            <a href="index.html">Граф</a>
+            <a href="kruskal.html" class="active">Краскал</a>
+            <a href="dfs.html">DFS</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Алгоритм Краскала</h1>
+        <p>В связном неориентированном графе с весами алгоритм Краскала находит <strong>минимальное остовное дерево</strong>. Оно соединяет все вершины без циклов, а сумма весов его рёбер минимальна.</p>
+        <h2>Как выбирать рёбра</h2>
+        <ol>
+            <li>Начни со всех вершин без рёбер. Рассматривай рёбра исходного графа от самого лёгкого к самому тяжёлому.</li>
+            <li>Для каждого ребра запусти <a href="dfs.html">DFS</a> из одного его конца. Каждый раз начинай с пустого списка посещённых вершин и иди только по уже выбранным рёбрам.</li>
+            <li>Если дошёл до второго конца, пропусти ребро. Иначе добавь его в дерево.</li>
+            <li>Остановись, когда выбрано на одно ребро меньше, чем вершин.</li>
+        </ol>
+        <h2>Пример</h2>
+        <img src="graph.png" width="600" height="240" alt="Рёбра графа и их веса. AB — 1, BC — 2, AC — 3, BD — 4.">
+        
+            <caption>Выбор рёбер по возрастанию веса</caption>
+            <tr><th>Ребро</th><th>Вес</th><th>Решение</th></tr>
+            <tr><td>AB</td><td>1</td><td>Добавить</td></tr>
+            <tr><td>BC</td><td>2</td><td>Добавить</td></tr>
+            <tr><td>AC</td><td>3</td><td>Пропустить</td></tr>
+            <tr><td>BD</td><td>4</td><td>Добавить</td></tr>
+        </table>
+        <p>Путь A → B → C уже есть, поэтому ребро AC замкнуло бы цикл. Ребро BD присоединяет D к дереву. <strong>Сумма весов равна 1 + 2 + 4 = 7.</strong></p>
+    </main>
+
+    <footer>
+        <a href="dfs.html#sources">Источники</a>
+    </footer>
+</body>
+</html>

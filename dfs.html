@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Поиск в глубину (DFS)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <strong>Математика · Теория графов</strong>
+        <nav id="menu">
+            <a href="index.html">Граф</a>
+            <a href="kruskal.html">Краскал</a>
+            <a href="dfs.html" class="active">DFS</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Поиск в глубину (DFS)</h1>
+        <p><strong>Поиск в глубину</strong> идёт по одной ветви графа, пока есть непосещённые соседи. Затем он возвращается назад и проверяет другие ветви.</p>
+        <h2>Как обойти граф</h2>
+        <ol>
+            <li>Выбери начальную вершину и отметь её как посещённую.</li>
+            <li>Перейди к непосещённому соседу, отметь его и повтори этот шаг.</li>
+            <li>Если таких соседей нет, вернись на шаг назад и продолжи поиск.</li>
+            <li>Закончи, когда вернулся в начало и там не осталось непосещённых соседей.</li>
+        </ol>
+        <p>Если граф несвязный, повтори обход из любой ещё не посещённой вершины.</p>
+        <h2>Пример обхода</h2>
+        <p>Начинаем с A и выбираем соседей по алфавиту. Веса рёбер не учитываем. Из C возвращаемся в B, чтобы попасть в D.</p>
+        <video src="dfs.webm" width="600" height="340" title="Обход графа из вершины A" controls></video>
+        <small><a href="dfs.webm">Видео</a> создано с помощью ChatGPT для Assyl · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></small>
+        <p>Впервые посещаем вершины в порядке <strong>A → B → C → D</strong>. При возврате в B повторно её не записываем.</p>
+        <h2 id="sources">Источники</h2>
+        <ul>
+            <li><a href="https://cp-algorithms.com/graph/mst_kruskal.html" target="_blank" rel="noopener">CP-Algorithms — алгоритм Краскала</a></li>
+            <li><a href="https://cp-algorithms.com/graph/depth-first-search.html" target="_blank" rel="noopener">CP-Algorithms — поиск в глубину</a></li>
+        </ul>
+    </main>
+
+    <footer>
+        Assyl · <a href="dfs.html#sources">Источники</a>
+    </footer>
+</body>
+</html>
