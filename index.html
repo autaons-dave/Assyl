@@ -1,31 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Что такое граф?</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#8ce4f3">
+  <meta name="description" content="Коротко и наглядно о теории графов, алгоритме Краскала и поиске в глубину.">
+  <title>Теория графов — лаборатория связей</title>
+  <link rel="preload" href="aero-scene.png" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <header>
-        <strong>Математика · Теория графов</strong>
-        <nav id="menu">
-            <a href="index.html" class="active">Граф</a>
-            <a href="kruskal.html">Краскал</a>
-            <a href="dfs.html">DFS</a>
-        </nav>
-    </header>
-
-    <main>
-        <h1>Что такое граф?</h1>
-        <p><strong>Граф</strong> — это множество вершин и множество рёбер, которые соединяют пары вершин.</p>
-        <h2>Вершины и рёбра</h2>
-        <p>На рисунке кружки A, B, C и D — вершины, а линии между ними — рёбра. Число у каждого ребра называют его <em>весом</em>.</p>
-        <img src="graph.png" width="600" height="240" alt="Рёбра графа и их веса. AB — 1, BC — 2, AC — 3, BD — 4.">
-    </main>
-
-    <footer>
-       <a href="dfs.html#sources">Источники</a>
-    </footer>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="site-header glass">
+    <a class="brand" href="index.html" aria-label="Теория графов — главная">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><path d="M11 12 31 10M11 12l8 22m12-24 2 22M19 34l14-12M11 12l22 10" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="12" r="4" fill="white"/><circle cx="31" cy="10" r="4" fill="white"/><circle cx="33" cy="22" r="4" fill="white"/><circle cx="19" cy="34" r="4" fill="white"/></svg></span>
+      <span class="brand-copy"><strong>Лаборатория связей</strong><small>Математика · теория графов</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Разделы сайта">
+      <a class="nav-link is-current" href="index.html" aria-current="page"><span class="nav-dot" aria-hidden="true"></span>Граф</a>
+      <a class="nav-link" href="kruskal.html"><span class="nav-dot" aria-hidden="true"></span>Краскал</a>
+      <a class="nav-link" href="dfs.html"><span class="nav-dot" aria-hidden="true"></span>Поиск в глубину</a>
+    </nav>
+  </header>
+  <main id="main" class="site-main">
+    <section class="hero hero-home" aria-labelledby="page-title">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow"><span class="eyebrow-orb" aria-hidden="true"></span>ВИЗУАЛЬНАЯ МАТЕМАТИКА</p>
+        <h1 id="page-title">Мир связан<br><span>рёбрами.</span></h1>
+        <p class="hero-lead"><strong>Граф</strong> — это множество вершин и множество рёбер, которые соединяют пары вершин.</p>
+        <div class="hero-actions"><a class="button button-primary" href="kruskal.html">Исследовать граф <span aria-hidden="true">↗</span></a><a class="text-link" href="#concept">Как это устроено <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-note"><span class="signal-dot" aria-hidden="true"></span>Одна схема — целый мир связей</div>
+      </div>
+      <figure class="graph-window glass" data-reveal>
+        <div class="window-topline"><span class="window-label"><span class="live-dot" aria-hidden="true"></span>СХЕМА 01</span><span class="window-caption">Вершины и рёбра</span></div>
+        <div class="graph-image-wrap"><img src="graph.png" width="600" height="240" alt="Граф из четырёх вершин: AB — 1, BC — 2, AC — 3, BD — 4."><span class="orbit orbit-a" aria-hidden="true"></span><span class="orbit orbit-b" aria-hidden="true"></span></div>
+        <figcaption class="graph-caption"><span>Пример взвешенного графа</span><span class="caption-key"><i aria-hidden="true"></i>вес ребра</span></figcaption>
+      </figure>
+    </section>
+    <section id="concept" class="concept-panel glass-panel" aria-labelledby="concept-title" data-reveal>
+      <div class="section-heading"><p class="eyebrow eyebrow-blue">ОСНОВА</p><h2 id="concept-title">Вершины. Рёбра. Связи.</h2><p>На рисунке кружки A, B, C и D — вершины, а линии между ними — рёбра. Число у каждого ребра называют его <em>весом</em>.</p></div>
+      <div class="concept-legend" aria-label="Элементы графа">
+        <div class="legend-item"><span class="legend-icon node-icon" aria-hidden="true">A</span><span><strong>Вершины</strong><small>точки графа</small></span></div><div class="legend-separator" aria-hidden="true"></div>
+        <div class="legend-item"><span class="legend-icon edge-icon" aria-hidden="true"><i></i></span><span><strong>Рёбра</strong><small>связи между точками</small></span></div><div class="legend-separator" aria-hidden="true"></div>
+        <div class="legend-item"><span class="legend-icon weight-icon" aria-hidden="true">1</span><span><strong>Вес</strong><small>число у ребра</small></span></div>
+      </div>
+    </section>
+    <section class="pathway" aria-labelledby="pathway-title">
+      <div class="section-heading pathway-heading" data-reveal><p class="eyebrow eyebrow-blue">ДВА СПОСОБА УВИДЕТЬ СТРУКТУРУ</p><h2 id="pathway-title">Куда пойдём дальше?</h2></div>
+      <div class="pathway-grid">
+        <a class="path-card glass" href="kruskal.html" data-reveal><span class="path-index">01 <span aria-hidden="true">✳</span></span><span class="path-icon path-icon-tree" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none"><path d="M36 15v18m0 0L19 49m17-16 17 16M19 49v9m34-9v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="36" cy="14" r="7" fill="white"/><circle cx="19" cy="50" r="7" fill="white"/><circle cx="53" cy="50" r="7" fill="white"/></svg></span><strong>Собрать самое лёгкое дерево</strong><span class="path-description">Алгоритм Краскала выбирает рёбра и бережно обходит циклы.</span><span class="path-arrow" aria-hidden="true">↗</span></a>
+        <a class="path-card glass path-card-mint" href="dfs.html" data-reveal><span class="path-index">02 <span aria-hidden="true">✳</span></span><span class="path-icon path-icon-search" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none"><path d="M16 20h18v16H16zm22 0h18v16H38zM27 37v14h20V37m-10 0v22" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="28" r="2" fill="currentColor"/><circle cx="47" cy="28" r="2" fill="currentColor"/><circle cx="37" cy="59" r="2" fill="currentColor"/></svg></span><strong>Проследить путь шаг за шагом</strong><span class="path-description">Поиск в глубину идёт по одной ветви и возвращается к развилкам.</span><span class="path-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="index.html">Лаборатория связей <span>·</span> Assyl</a><a href="dfs.html#sources">Источники</a><span class="footer-orb" aria-hidden="true"></span></footer>
 </body>
 </html>
