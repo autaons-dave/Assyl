@@ -1,45 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#8ce4f3">
-  <meta name="description" content="Узнай, как работает поиск в глубину и как он проходит по вершинам графа.">
-  <title>Поиск в глубину (DFS) — лаборатория связей</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Поиск в глубину (DFS)</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти к содержимому</a>
-  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
-  <header class="site-header glass">
-    <a class="brand" href="index.html" aria-label="Теория графов — главная"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><path d="M11 12 31 10M11 12l8 22m12-24 2 22M19 34l14-12M11 12l22 10" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="12" r="4" fill="white"/><circle cx="31" cy="10" r="4" fill="white"/><circle cx="33" cy="22" r="4" fill="white"/><circle cx="19" cy="34" r="4" fill="white"/></svg></span><span class="brand-copy"><strong>Лаборатория связей</strong><small>Математика · теория графов</small></span></a>
-    <nav class="site-nav" aria-label="Разделы сайта"><a class="nav-link" href="index.html"><span class="nav-dot" aria-hidden="true"></span>Граф</a><a class="nav-link" href="kruskal.html"><span class="nav-dot" aria-hidden="true"></span>Краскал</a><a class="nav-link is-current" href="dfs.html" aria-current="page"><span class="nav-dot" aria-hidden="true"></span>Поиск в глубину</a></nav>
-  </header>
-  <main id="main" class="site-main article-main">
-    <section class="article-hero dfs-hero" aria-labelledby="page-title">
-      <div class="article-hero-copy" data-reveal><p class="eyebrow"><span class="eyebrow-orb" aria-hidden="true"></span>АЛГОРИТМ · 02</p><h1 id="page-title">Поиск<br><span>в глубину</span></h1><p class="hero-lead"><strong>Поиск в глубину</strong> идёт по одной ветви графа, пока есть непосещённые соседи. Затем он возвращается назад и проверяет другие ветви.</p><a class="button button-primary" href="#steps">Проследить маршрут <span aria-hidden="true">↓</span></a></div>
-      <div class="route-stamp glass" aria-label="Пример маршрута обхода: A, B, C, возврат в B, D" data-reveal><span class="stamp-label">МАРШРУТ</span><div class="route-nodes"><span>A</span><i></i><span>B</span><i></i><span>C</span></div><div class="route-return"><span aria-hidden="true">↶</span> возврат к B</div><div class="route-nodes route-last"><span>B</span><i></i><span>D</span></div></div>
-    </section>
-    <section id="steps" class="content-panel glass-panel" aria-labelledby="steps-title" data-reveal>
-      <div class="section-heading"><p class="eyebrow eyebrow-blue">ПУТЬ ПО ГРАФУ</p><h2 id="steps-title">Как обойти граф</h2></div>
-      <ol class="steps-list">
-        <li><span class="step-number">01</span><p>Выбери начальную вершину и отметь её как посещённую.</p></li>
-        <li><span class="step-number">02</span><p>Перейди к непосещённому соседу, отметь его и повтори этот шаг.</p></li>
-        <li><span class="step-number">03</span><p>Если таких соседей нет, вернись на шаг назад и продолжи поиск.</p></li>
-        <li><span class="step-number">04</span><p>Закончи, когда вернулся в начало и там не осталось непосещённых соседей.</p></li>
-      </ol>
-      <p class="info-ribbon"><span aria-hidden="true">✳</span> Если граф несвязный, повтори обход из любой ещё не посещённой вершины.</p>
-    </section>
-    <section class="video-section" aria-labelledby="video-title">
-      <div class="video-intro" data-reveal><p class="eyebrow eyebrow-blue">СМОТРИ НА МАРШРУТ</p><h2 id="video-title">Пример обхода</h2><p>Начинаем с A и выбираем соседей по алфавиту. Веса рёбер не учитываем. Из C возвращаемся в B, чтобы попасть в D.</p><div class="route-sequence" aria-label="Порядок первого посещения вершин"><span>A</span><i></i><span>B</span><i></i><span>C</span><b aria-hidden="true">↶</b><span>B</span><i></i><span>D</span></div><p class="sequence-note">Впервые посещаем вершины в порядке <strong>A → B → C → D</strong>. При возврате в B повторно её не записываем.</p></div>
-      <figure class="video-window glass" data-reveal><div class="window-topline"><span class="window-label"><span class="live-dot" aria-hidden="true"></span>АНИМАЦИЯ DFS</span><span class="window-caption">Начало обхода · вершина A</span></div><video src="dfs.webm" width="600" height="340" title="Обход графа в глубину из вершины A" controls preload="metadata" poster="graph.png">Ваш браузер не поддерживает встроенное видео. <a href="dfs.webm">Открыть видео отдельно</a>.</video><figcaption class="graph-caption"><span>Идём до тупика — затем возвращаемся</span><span class="caption-key"><i aria-hidden="true"></i>видеопример</span></figcaption></figure>
-    </section>
-    <section id="sources" class="sources-panel glass-panel" aria-labelledby="sources-title" data-reveal>
-      <div><p class="eyebrow eyebrow-blue">ПОЧИТАТЬ ЕЩЁ</p><h2 id="sources-title">Источники</h2></div>
-      <ul class="source-list"><li><a href="https://cp-algorithms.com/graph/mst_kruskal.html" target="_blank" rel="noopener"><span>Алгоритм Краскала</span><span class="source-domain">CP-Algorithms</span><span class="source-arrow" aria-hidden="true">↗</span></a></li><li><a href="https://cp-algorithms.com/graph/depth-first-search.html" target="_blank" rel="noopener"><span>Поиск в глубину</span><span class="source-domain">CP-Algorithms</span><span class="source-arrow" aria-hidden="true">↗</span></a></li></ul>
-    </section>
-  </main>
-  <footer class="site-footer"><a class="footer-brand" href="index.html">Лаборатория связей <span>·</span> Assyl</a><a href="#sources">Источники</a><span class="footer-orb" aria-hidden="true"></span></footer>
+    <header>
+        <strong>Математика · Теория графов</strong>
+        <nav id="menu">
+            <a href="index.html">Граф</a>
+            <a href="kruskal.html">Краскал</a>
+            <a href="dfs.html" class="active">DFS</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Поиск в глубину (DFS)</h1>
+        <p><strong>Поиск в глубину</strong> идёт по одной ветви графа, пока есть непосещённые соседи. Затем он возвращается назад и проверяет другие ветви.</p>
+        <h2>Как обойти граф</h2>
+        <ol>
+            <li>Выбери начальную вершину и отметь её как посещённую.</li>
+            <li>Перейди к непосещённому соседу, отметь его и повтори этот шаг.</li>
+            <li>Если таких соседей нет, вернись на шаг назад и продолжи поиск.</li>
+            <li>Закончи, когда вернулся в начало и там не осталось непосещённых соседей.</li>
+        </ol>
+        <p>Если граф несвязный, повтори обход из любой ещё не посещённой вершины.</p>
+        <h2>Пример обхода</h2>
+        <p>Начинаем с A и выбираем соседей по алфавиту. Веса рёбер не учитываем. Из C возвращаемся в B, чтобы попасть в D.</p>
+        <video src="dfs.webm" width="600" height="340" title="Обход графа из вершины A" controls></video>
+        <small><a href="dfs.webm">Видео</a> создано с помощью ChatGPT для Assyl · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a></small>
+        <p>Впервые посещаем вершины в порядке <strong>A → B → C → D</strong>. При возврате в B повторно её не записываем.</p>
+        <h2 id="sources">Источники</h2>
+        <ul>
+            <li><a href="https://cp-algorithms.com/graph/mst_kruskal.html" target="_blank" rel="noopener">CP-Algorithms — алгоритм Краскала</a></li>
+            <li><a href="https://cp-algorithms.com/graph/depth-first-search.html" target="_blank" rel="noopener">CP-Algorithms — поиск в глубину</a></li>
+        </ul>
+    </main>
+
+    <footer>
+        Assyl · <a href="dfs.html#sources">Источники</a>
+    </footer>
 </body>
 </html>
